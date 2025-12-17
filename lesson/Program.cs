@@ -15,7 +15,7 @@ namespace lesson
                 char choice = Menu();
 
                 // modificare per fare delle prove
-                int[] numbers = {1, 2, 3, 4, 5, 9, 16, 25};
+                int[] numbers = { 1, 2, 3, 4, 5 };
                 int[] result;
                 string[] values = { "Aldo", "Bruno", "Carlo"};
                 
