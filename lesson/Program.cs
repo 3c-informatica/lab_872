@@ -126,10 +126,17 @@ namespace lesson
         public static int Esercizio1(int[] numbers)
         {
             int count_squere = 0;
-            for(int i=0; i< numbers.Length; i++)
+            //{ 1, 2, 3, 4, 5, 9, 16, 25 };
+            for (int i=1; i<= numbers.Length; i++)
             {
-                if (Math.Sqrt) ;
+                Console.WriteLine("insersci un numero");
+                int c = Convert.ToInt32(Console.ReadLine());
+                if (Math.Sqrt(c)%1 == 0)
+                {
+                    count_squere++;
+                }
             }
+            Console.WriteLine(count_squere);
             return count_squere;
         }
 
