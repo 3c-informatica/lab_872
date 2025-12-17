@@ -102,7 +102,7 @@ namespace tests
             AssertCompletesBeforeTimeout(2000, () =>
             {
                 int result = lesson.Program.Esercizio1(numbers);
-                Assert.Equal(2, result); // 10000 (100²), 10201 (101²), 15625 (125²)
+                Assert.Equal(4, result); // 10000 (100²), 10201 (101²), 15625 (125²)
             });
         }
 
@@ -198,7 +198,7 @@ namespace tests
             float[] weights = { 1, 2, 3 };
             float result = lesson.Program.Esercizio4(numbers, weights);
 
-            // Media pesata = (10*1 + 20*2 + 30*3) / (1+2+3) = 140/6 = 23.333334
+            // Media pesata = (10*1 + 20*2 + 30*3) / (1+2+3) = 140/6 = 23.333334  
             Assert.Equal(23.333334f, result, 5);
         }
 

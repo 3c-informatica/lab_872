@@ -15,10 +15,10 @@ namespace lesson
                 char choice = Menu();
 
                 // modificare per fare delle prove
-                int[] numbers = { 1, 2, 3, 4, 5 };
+                int[] numbers = {1, 2, 3, 4, 5, 9, 16, 25};
                 int[] result;
-                string[] values = { "Aldo", "Bruno", "Carlo" };
-
+                string[] values = { "Aldo", "Bruno", "Carlo"};
+                
                 switch (choice)
                 {
                     case 'A':
@@ -126,17 +126,14 @@ namespace lesson
         public static int Esercizio1(int[] numbers)
         {
             int count_squere = 0;
-            //{ 1, 2, 3, 4, 5, 9, 16, 25 };
-            for (int i=1; i<= numbers.Length; i++)
+            //{ 1, 2, 3, 4, 5, 9, 16, 25 }; 
+            for (int i = 0; i < numbers.Length; i++)
             {
-                Console.WriteLine("insersci un numero");
-                int c = Convert.ToInt32(Console.ReadLine());
-                if (Math.Sqrt(c)%1 == 0)
+                if (Math.Sqrt(numbers[i]) % 1 == 0)
                 {
                     count_squere++;
                 }
             }
-            Console.WriteLine(count_squere);
             return count_squere;
         }
 
@@ -157,8 +154,17 @@ namespace lesson
         /// Console.WriteLine(Esercizio2(values, 'D')); // -1
         /// </example>
         public static int Esercizio2(string[] values, char prefix)
-        {
-            throw new NotImplementedException();
+        { 
+            int position = -1;
+            for(int i = 0; i<values.Length; i++)
+            {
+                if (values[i][0] == prefix)
+                {
+                    position = i;
+                    break;
+                }
+            }
+            return position;
         }
 
         /// <summary>
@@ -178,7 +184,39 @@ namespace lesson
         /// </example>
         public static int[] Esercizio3(Random rnd, int size)
         {
-            throw new NotImplementedException();
+            if (size <= 0) return new int[0];
+
+            int[] numbers = new int[size];
+            int filled = 0;
+
+            while (filled < size)
+            {
+                int candidate = rnd.Next(0, 101); // numeri casuali 0..100
+                if (candidate % 2 != 0)
+                {
+                    continue; // vogliamo solo pari
+                }
+
+                if (found_presence(candidate, numbers, filled))
+                {
+                    numbers[filled] = candidate;
+                    filled++;
+                }
+            }
+
+            return numbers;
+        }
+
+        public static bool found_presence(int number, int[] array, int filled)
+        {
+            for (int i = 0; i < filled; i++)
+            {
+                if (array[i] == number)
+                {
+                    return false; // già presente
+                }
+            }
+            return true; // non presente
         }
 
         /// <summary>
@@ -197,7 +235,16 @@ namespace lesson
         /// </example>
         public static float Esercizio4(float[] numbers, float[] weights)
         {
-            throw new NotImplementedException();
+            float media = 0, somma =0,  tot_numbers = 0;
+            for(int i = 0; i<numbers.Length; i++)
+            {
+                somma += (float)numbers[i] * weights[i];
+                tot_numbers += (float)weights[i];
+            }
+
+            media = (float)somma/tot_numbers;
+            media = (float)Math.Round(media, 6);
+            return media;
         }
 
         /// <summary>
@@ -219,7 +266,29 @@ namespace lesson
         /// </example>
         public static int[] Esercizio5(int[] values)
         {
-            throw new NotImplementedException();
+            int factorial = 1;
+            int[] result = new int[0];
+
+            for (int i = 0; ; i++)
+            {
+                if (i == 0 || i == 1)
+                {
+                    factorial = 1;
+                }
+                else
+                {
+                    factorial *= i;
+                }
+
+                if (factorial >= values.Length)
+                {
+                    break;
+                }
+
+                Array.Resize(ref result, result.Length + 1);
+                result[result.Length - 1] = values[factorial];
+            }
+            return result;
         }
     }
 }
